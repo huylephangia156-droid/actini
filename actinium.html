@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actinium (Ac - 89) | Nguyên Tố Mở Đầu Họ Actini & Phòng Thí Nghiệm 2D</title>
+    <!-- Tải Tailwind CSS qua CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tải Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070b14',
+                        actinide: {
+                            DEFAULT: '#38bdf8',
+                            glow: '#7dd3fc',
+                            cyan: '#22d3ee',
+                        },
+                        radiant: {
+                            DEFAULT: '#a855f7',
+                            bright: '#c084fc',
+                        },
+                        slate: {
+                            850: '#101828',
+                            900: '#0c1322',
+                            950: '#070b14',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Thẻ kính mờ đồng nhất giao diện nền tối sâu */
+        .glass-panel {
+            background: rgba(12, 19, 34, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.14);
+        }
+        .glass-panel-glow {
+            background: linear-gradient(155deg, rgba(168, 85, 247, 0.11), rgba(12, 19, 34, 0.92) 48%, rgba(56, 189, 248, 0.09));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(192, 132, 252, 0.30);
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-slate-200 font-sans antialiased selection:bg-radiant selection:text-white">
+
+    <!-- 1. Thanh điều hướng dính (sticky) -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Huy hiệu 89 Ac · Actinium -->
+                <a href="#overview" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-radiant/30 via-actinide-cyan/20 to-actinide/25 border border-radiant-bright/60 flex flex-col items-center justify-center shadow-[0_0_18px_rgba(168,85,247,0.32)] group-hover:border-actinide-glow transition-all">
+                        <span class="text-[10px] font-mono leading-none text-actinide-glow font-bold">89</span>
+                        <span class="text-base font-extrabold leading-tight text-white">Ac</span>
+                    </div>
+                    <div>
+                        <span class="font-bold text-base sm:text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-radiant-bright via-white to-actinide-glow block leading-none">
+                            89 Ac · Actinium
+                        </span>
+                        <span class="text-xs text-slate-400 font-medium">Họ Actini • Chu kỳ 7</span>
+                    </div>
+                </a>
+
+                <!-- 4 Liên kết điều hướng mượt mà Desktop -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <a href="#overview" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-actinide-glow hover:bg-slate-900/80 transition-all">Tổng quan</a>
+                    <a href="#atom" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-radiant-bright hover:bg-slate-900/80 transition-all">Mô hình nguyên tử</a>
+                    <a href="#lab" class="px-3 py-2 rounded-lg text-sm font-medium text-actinide-glow hover:text-white bg-actinide/10 border border-actinide/30 transition-all flex items-center gap-1.5">
+                        <i data-lucide="flask-conical" class="w-4 h-4 text-actinide"></i> Phòng thí nghiệm
+                    </a>
+                    <a href="#properties" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-300 hover:text-radiant-bright hover:bg-slate-900/80 transition-all">Tính chất &amp; Ứng dụng</a>
+                </nav>
+
+                <!-- Nút Menu Mobile -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/80 focus:outline-none" aria-label="Mở menu điều hướng">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 pt-2 pb-4 space-y-1">
+            <a href="#overview" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-actinide-glow">Tổng quan</a>
+            <a href="#atom" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-radiant-bright">Mô hình nguyên tử</a>
+            <a href="#lab" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-actinide-glow hover:bg-slate-800">Phòng thí nghiệm</a>
+            <a href="#properties" class="mobile-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-slate-800 hover:text-radiant-bright">Tính chất &amp; Ứng dụng</a>
+        </div>
+    </header>
+
+    <!-- 2. Phần Tổng quan (#overview) -->
+    <section id="overview" class="relative pt-10 pb-16 lg:pt-16 lg:pb-24 overflow-hidden">
+        <!-- Quầng sáng nền tím bức xạ & xanh lam actini -->
+        <div class="absolute top-0 right-1/4 w-[520px] h-[520px] bg-radiant/12 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-0 left-10 w-[440px] h-[440px] bg-actinide/12 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                <!-- Cột trái: Giới thiệu lịch sử khám phá, nguồn gốc tên gọi & đặc điểm Actinium -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel border-radiant-bright/40 text-radiant-bright text-xs font-semibold uppercase tracking-wider shadow-[0_0_20px_rgba(168,85,247,0.18)]">
+                        <span class="w-2 h-2 rounded-full bg-radiant-bright animate-pulse"></span>
+                        89 Ac — Actinium · Họ Actini · Chu kỳ 7
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                        Actinium <span class="text-transparent bg-clip-text bg-gradient-to-r from-radiant-bright via-actinide-cyan to-actinide-glow">(Ac)</span> — Nguyên tố mở đầu họ Actini đầy phóng xạ
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        <strong class="text-white">Actinium</strong> (ký hiệu <strong class="text-radiant-bright font-mono">Ac</strong>, số hiệu nguyên tử <strong class="text-actinide-glow font-mono">89</strong>) là <strong class="text-white">nguyên tố mở đầu họ Actini</strong> thuộc Chu kỳ 7. Năm <span class="font-mono text-white">1899</span>, <strong class="text-radiant-bright">André-Louis Debierne</strong> phát hiện Actinium từ cặn quặng <strong class="text-slate-100">pitchblende</strong> sau khi tách urani và radi (đồng thời <strong class="text-actinide-glow">Friedrich Oskar Giesel</strong> nghiên cứu độc lập năm <span class="font-mono text-white">1902</span> và gọi là <em>emanium</em>). Tên gọi xuất phát từ tiếng Hy Lạp <em class="text-radiant-bright">aktis / aktinos</em> nghĩa là <strong class="text-white">"tia" / "chùm sáng"</strong>.
+                    </p>
+
+                    <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
+                        Ở dạng kim loại nguyên chất, Actinium có màu <strong class="text-slate-200">trắng bạc</strong>, mang tính phóng xạ cao, dễ phản ứng với oxy và hơi ẩm trong không khí tạo lớp phủ bảo vệ bề mặt, và có thể phát <strong class="text-actinide-glow">ánh sáng xanh nhạt trong bóng tối</strong> do quá trình ion hóa không khí xung quanh nguồn phóng xạ mạnh. Đồng vị tiêu biểu nhất là <strong class="text-radiant-bright font-mono">²²⁷Ac</strong> (<span class="font-mono text-actinide-glow">T₁/₂ ≈ 21.772 năm</span>), phân rã chủ yếu qua nhánh <span class="font-mono text-white">β⁻ (~98.6%)</span> thành <span class="font-mono text-actinide-cyan">²²⁷Th</span> và nhánh nhỏ qua <span class="font-mono text-white">α (~1.4%)</span> thành <span class="font-mono text-radiant-bright">²²³Fr</span>.
+                    </p>
+
+                    <!-- 3 Thẻ nổi bật nhanh -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-2">
+                        <div class="glass-panel rounded-2xl p-4 hover:border-radiant-bright/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Đồng vị tiêu biểu ²²⁷Ac</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-radiant-bright">T₁/₂ ≈ 21.772 năm</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">β⁻ (~98.6%) → ²²⁷Th • α (~1.4%) → ²²³Fr</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 hover:border-actinide-glow/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Cấu hình electron</div>
+                            <div class="font-mono text-sm sm:text-base font-bold text-actinide-glow">[Rn] 6d¹ 7s²</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Trạng thái oxy hóa phổ biến +3 (Ac³⁺)</div>
+                        </div>
+                        <div class="glass-panel rounded-2xl p-4 hover:border-actinide-cyan/45 transition-colors">
+                            <div class="text-xs text-slate-400 mb-1">Phát sáng &amp; Ngoại hình</div>
+                            <div class="text-sm font-bold text-white">Trắng bạc • Ánh xanh nhạt</div>
+                            <div class="text-[11px] text-slate-500 mt-0.5">Ion hóa không khí trong bóng tối</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Ô nguyên tố bảng tuần hoàn 89 Ac & Bảng 8 thông số lý - hóa trọng tâm -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel-glow rounded-3xl p-6 sm:p-7 shadow-[0_0_45px_rgba(168,85,247,0.18)] relative overflow-hidden">
+                        <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-radiant-bright via-actinide-cyan to-actinide-glow"></div>
+
+                        <!-- Ô nguyên tố tương tác 89 Ac -->
+                        <div class="flex items-center justify-between bg-obsidian/90 border border-radiant-bright/40 rounded-2xl p-5 mb-5 relative overflow-hidden">
+                            <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-gradient-to-tl from-radiant/30 via-actinide/25 to-transparent rounded-full blur-2xl"></div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-sm font-mono font-bold text-actinide-glow">89</span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-radiant/20 text-radiant-bright border border-radiant-bright/35">Họ Actini • Phóng xạ</span>
+                                </div>
+                                <span class="text-6xl font-black tracking-tighter text-transparent bg-clip-text bg-gradient-to-br from-white via-radiant-bright to-actinide-glow block my-1 drop-shadow-[0_0_16px_rgba(192,132,252,0.5)]">Ac</span>
+                                <span class="text-sm font-semibold text-white block">Actinium</span>
+                                <span class="text-xs font-mono text-slate-400">[Rn] 6d¹ 7s² • Chu kỳ 7</span>
+                            </div>
+                            <div class="text-right space-y-0.5 font-mono text-xs sm:text-sm text-slate-400 relative z-10">
+                                <div class="text-lg sm:text-xl font-bold text-white mb-1">~227 u</div>
+                                <div>2</div>
+                                <div>8</div>
+                                <div>18</div>
+                                <div>32</div>
+                                <div>18</div>
+                                <div>9</div>
+                                <div class="text-actinide-glow font-bold">2</div>
+                            </div>
+                        </div>
+
+                        <!-- Bảng 8 thông số lý - hóa trọng tâm -->
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-radiant-bright mb-2.5 flex items-center gap-2">
+                            <i data-lucide="list-checks" class="w-4 h-4"></i>
+                            8 Thông số lý – hóa trọng tâm
+                        </h3>
+
+                        <div class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Số hiệu nguyên tử</span>
+                                <span class="font-mono font-bold text-white text-right">89</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nguyên tử khối chuẩn</span>
+                                <span class="font-mono font-bold text-actinide-glow text-right">~227 u</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Cấu hình electron</span>
+                                <span class="font-mono text-xs font-semibold text-radiant-bright text-right">[Rn] 6d¹ 7s²</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Đồng vị tiêu biểu</span>
+                                <span class="font-mono text-xs font-semibold text-white text-right">²²⁷Ac (T₁/₂ ≈ 21.77 năm)</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nhiệt độ nóng chảy</span>
+                                <span class="font-mono font-semibold text-actinide-cyan text-right">~1050 °C</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nhiệt độ sôi</span>
+                                <span class="font-mono font-semibold text-actinide-cyan text-right">~3200 °C</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Độ âm điện (Pauling)</span>
+                                <span class="font-mono font-semibold text-radiant-bright text-right">~1.1</span>
+                            </div>
+                            <div class="py-2 flex justify-between items-start gap-2">
+                                <span class="text-slate-400">Nguồn gốc</span>
+                                <span class="text-right text-slate-300 text-xs">Chuỗi ²³⁵U / Tổng hợp</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mô hình nguyên tử Bohr 2D tương tác (#atom) -->
+    <section id="atom" class="py-16 bg-slate-900/45 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Mô hình nguyên tử Bohr 2D tương tác</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Cấu Trúc Nguyên Tử Actinium (<sup>227</sup>Ac) &amp; Phân Rã Hạt Nhân</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Mô phỏng đồng vị <strong class="text-radiant-bright font-mono">²²⁷Ac</strong> gồm <strong class="text-rose-400">89 proton</strong>, <strong class="text-slate-300">138 neutron</strong> và <strong class="text-actinide-glow">89 electron</strong> phân bố trên 7 lớp vỏ: <span class="font-mono text-white">2, 8, 18, 32, 18, 9, 2</span>. Nhấp trực tiếp lên các lớp vỏ hoặc nút điều khiển (Lớp 1 đến Lớp 7) để xem thông tin phân lớp, đặc biệt cấu hình hóa trị <span class="font-mono text-actinide-glow">6d¹ 7s²</span> tạo trạng thái oxy hóa <span class="font-mono text-radiant-bright">+3 (Ac³⁺)</span>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Khung Canvas mô phỏng nguyên tử 2D -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-xl relative">
+                    <div id="atom-canvas-wrapper" class="w-full aspect-square max-h-[510px] mx-auto relative">
+                        <canvas id="atomCanvas" class="w-full h-full block rounded-2xl cursor-pointer"></canvas>
+
+                        <!-- Nhãn trạng thái hạt nhân & lớp vỏ trên góc Canvas -->
+                        <div class="absolute top-3 left-3 right-3 sm:right-auto bg-obsidian/90 backdrop-blur border border-radiant-bright/35 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="font-bold text-radiant-bright" id="ac-atom-title">Hạt nhân ²²⁷Ac (89 p⁺, 138 n⁰) • 89 e⁻</div>
+                            <div class="text-slate-300 mt-0.5" id="ac-atom-sub">7 lớp vỏ: 2, 8, 18, 32, 18, 9, 2 (hóa trị 6d¹ 7s²)</div>
+                        </div>
+                    </div>
+
+                    <!-- Thanh điều khiển: Tạm dừng/Tiếp tục, Tốc độ quay, Đặt lại 227Ac, Phân rã Beta trừ & Phân rã Alpha -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button id="toggleAcAtomBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                    <i data-lucide="pause" class="w-4 h-4"></i>
+                                    <span>Tạm dừng</span>
+                                </button>
+                                <button id="resetAc227Btn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-medium text-xs sm:text-sm flex items-center gap-1.5 transition-colors">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                    <span>Đặt lại ²²⁷Ac</span>
+                                </button>
+                            </div>
+
+                            <!-- Thanh trượt điều chỉnh tốc độ quay -->
+                            <div class="flex items-center gap-2 text-xs text-slate-400">
+                                <label for="acSpeedSlider" class="font-medium">Tốc độ quay:</label>
+                                <input id="acSpeedSlider" type="range" min="0.2" max="2.5" step="0.1" value="1" class="w-20 sm:w-24 accent-radiant cursor-pointer">
+                                <span id="acSpeedText" class="font-mono text-radiant-bright w-8">1.0x</span>
+                            </div>
+                        </div>
+
+                        <!-- 2 Nút kích hoạt mô phỏng phân rã Beta trừ & Alpha của 227Ac -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button id="emitAcBetaBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-radiant to-actinide-cyan hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(168,85,247,0.35)]">
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                <span>Phân rã Beta trừ (²²⁷Ac → ²²⁷Th + β⁻ + ν̄ₑ)</span>
+                            </button>
+                            <button id="emitAcAlphaBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-actinide-cyan to-actinide hover:brightness-110 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-[0_0_20px_rgba(56,189,248,0.32)]">
+                                <i data-lucide="zap" class="w-4 h-4"></i>
+                                <span>Phân rã Alpha (²²⁷Ac → ²²³Fr + α)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Thông số hạt nhân & 7 lớp vỏ tương tác (Lớp 1 đến Lớp 7) -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Thẻ Hạt nhân -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-gradient-to-r from-radiant-bright to-actinide-glow"></span>
+                                <span id="ac-nucleus-heading">Hạt nhân ²²⁷Ac</span>
+                            </h3>
+                            <span id="ac-nucleus-badge" class="text-[11px] font-mono px-2.5 py-0.5 rounded bg-radiant/15 text-radiant-bright border border-radiant/35">Z = 89 • A = 227</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-rose-500/20">
+                                <div class="text-xs text-slate-400">Số Proton (p⁺)</div>
+                                <div id="ac-proton-val" class="text-2xl font-mono font-bold text-rose-400 mt-0.5">89</div>
+                                <div id="ac-proton-sub" class="text-[11px] text-slate-500">Điện tích hạt nhân +89</div>
+                            </div>
+                            <div class="bg-obsidian/90 rounded-xl p-3 border border-slate-700/60">
+                                <div class="text-xs text-slate-400">Số Neutron (n⁰)</div>
+                                <div id="ac-neutron-val" class="text-2xl font-mono font-bold text-slate-200 mt-0.5">138</div>
+                                <div id="ac-neutron-sub" class="text-[11px] text-slate-500">Số khối A = 227</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danh sách 7 lớp vỏ tương tác (Lớp 1 đến Lớp 7) -->
+                    <div class="glass-panel rounded-2xl p-5">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white">7 Lớp Vỏ Electron (2, 8, 18, 32, 18, 9, 2)</h3>
+                            <span class="text-xs text-slate-400">Nhấp chọn lớp</span>
+                        </div>
+                        <div id="ac-shell-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <!-- Render tự động bằng JS -->
+                        </div>
+
+                        <!-- Thông tin chi tiết phân lớp, số electron & vai trò hóa trị 6d¹ 7s² / Ac³⁺ -->
+                        <div id="ac-shell-info" class="mt-4 p-3.5 rounded-xl bg-obsidian/90 border border-actinide-glow/30 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-actinide-glow block mb-1">Lớp 7 (Lớp Q • Hóa trị 7s²) — 2 electron (<span class="font-mono">7s²</span>, cùng <span class="font-mono">6d¹</span> lớp 6 tạo hóa trị +3):</strong>
+                            Khi hình thành liên kết hóa học, Actinium nhường 3 electron hóa trị thuộc phân lớp <span class="font-mono text-actinide-glow">6d¹</span> và <span class="font-mono text-actinide-glow">7s²</span> để đạt cấu hình lõi bền vững của Radon và tạo ion dương <span class="font-mono text-radiant-bright">Ac³⁺</span> — trạng thái oxy hóa đặc trưng và gần như duy nhất của Actinium trong dung dịch và hợp chất.
+                        </div>
+                    </div>
+
+                    <!-- Ghi chú phân rã của 227Ac -->
+                    <div id="ac-decay-equation-box" class="glass-panel rounded-2xl p-4 border-radiant-bright/30 text-xs text-slate-300 leading-relaxed">
+                        <strong class="text-radiant-bright block mb-1">Hai nhánh phân rã của ²²⁷Ac (T₁/₂ ≈ 21.772 năm):</strong>
+                        Nhánh chủ yếu (~98.6%) là phân rã Beta trừ <strong class="text-white font-mono">²²⁷Ac → ²²⁷Th + β⁻ + ν̄ₑ</strong> (1 neutron biến thành proton, số hiệu tăng từ 89 lên 90); nhánh phụ (~1.4%) là phân rã Alpha <strong class="text-actinide-glow font-mono">²²⁷Ac → ²²³Fr + α</strong> (giảm 2 proton và 2 neutron, số hiệu giảm từ 89 xuống 87).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Phòng thí nghiệm ảo 2D (#lab) với 2 chế độ chuyển đổi -->
+    <section id="lab" class="py-16 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-radiant/10 via-obsidian to-obsidian -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
+                <div class="max-w-2xl">
+                    <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Phòng thí nghiệm mô phỏng 2D</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Phòng Thí Nghiệm Ảo Actinium</h2>
+                    <p class="text-slate-400 mt-2 text-sm sm:text-base">
+                        Chuyển đổi giữa mô phỏng phân rã <span class="font-mono text-radiant-bright">²²⁷Ac (T₁/₂ ≈ 21.77 năm)</span> qua các chu kỳ bán rã và các thử nghiệm trực quan về <span class="font-mono text-actinide-glow">Ac³⁺</span> cùng phát xạ bức xạ.
+                    </p>
+                </div>
+
+                <!-- Bộ chuyển đổi 2 chế độ -->
+                <div class="inline-flex flex-wrap p-1.5 rounded-2xl glass-panel self-start lg:self-auto gap-1">
+                    <button id="labModeDecayAcBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-radiant to-actinide-cyan text-slate-950 shadow-md transition-all flex items-center gap-2">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        <span>1. Phân rã &amp; Hoạt độ ²²⁷Ac (T₁/₂ ≈ 21.77 năm)</span>
+                    </button>
+                    <button id="labModeChemAcBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>2. Hóa học Ac³⁺ &amp; Phát xạ bức xạ</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 1: PHÂN RÃ & HOẠT ĐỘ 227Ac (T1/2 ≈ 21.77 NĂM) -->
+            <div id="lab-panel-ac-decay" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas hiển thị mật độ hạt nhân 227Ac còn lại và sản phẩm phân rã -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="ac-decay-canvas-box" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="acDecayCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs flex flex-wrap items-center gap-3 pointer-events-none">
+                            <span class="inline-flex items-center gap-1.5 text-radiant-bright font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-radiant-bright"></span> ²²⁷Ac còn lại
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-actinide-glow font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-actinide"></span> Chủ yếu ²²⁷Th (β⁻ ~98.6%)
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 text-actinide-cyan font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-actinide-cyan"></span> Nhánh nhỏ ²²³Fr (α ~1.4%)
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Thanh trượt thời gian 0 đến 4 chu kỳ bán rã (0 đến 87.1 năm) -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                            <label for="acTimeSlider" class="font-semibold text-slate-200">
+                                Thời gian trôi qua (0 – 4 T₁/₂, T₁/₂ ≈ 21.772 năm):
+                            </label>
+                            <span id="acTimeReadout" class="font-mono font-bold text-actinide-glow">21.8 năm (1.00 T₁/₂)</span>
+                        </div>
+                        <input id="acTimeSlider" type="range" min="0" max="4" step="0.05" value="1" class="w-full accent-radiant cursor-pointer h-2 bg-slate-800 rounded-lg">
+                        <div class="flex justify-between text-[11px] font-mono text-slate-500">
+                            <span>0.0 T₁/₂ (0.0n)</span>
+                            <span>1.0 T₁/₂ (21.8n)</span>
+                            <span>2.0 T₁/₂ (43.5n)</span>
+                            <span>3.0 T₁/₂ (65.3n)</span>
+                            <span>4.0 T₁/₂ (87.1n)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: % 227Ac còn lại, hoạt độ tương đối, tích lũy 227Th chính, nhánh nhỏ 223Fr & thanh tiến trình -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-radiant/15 border border-radiant/35 text-radiant-bright text-xs font-mono font-bold">
+                            ĐỘNG HỌC PHÂN RÃ ²²⁷Ac • T₁/₂ ≈ 21.772 NĂM
+                        </div>
+
+                        <h3 class="text-xl font-bold text-white">Hoạt Độ Tương Đối &amp; Sản Phẩm Phân Rã</h3>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 border border-radiant-bright/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">²²⁷Ac còn lại</div>
+                                <div id="ac-rem-pct" class="text-2xl font-mono font-bold text-radiant-bright mt-1">50.0%</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Giảm một nửa sau ~21.77 năm</div>
+                            </div>
+                            <div class="bg-obsidian/90 border border-actinide-cyan/30 rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">Hoạt độ tương đối (A / A₀)</div>
+                                <div id="ac-rel-act" class="text-2xl font-mono font-bold text-actinide-cyan mt-1">50.0%</div>
+                                <div id="ac-cycles-label" class="text-[11px] text-slate-500 mt-0.5">1.00 chu kỳ bán rã</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-obsidian/90 border border-actinide/30 rounded-2xl p-3.5">
+                                <div class="text-xs text-slate-400">²²⁷Th tích lũy (β⁻ ~98.6%)</div>
+                                <div id="ac-th227-pct" class="text-lg font-mono font-bold text-actinide-glow mt-0.5">49.3%</div>
+                                <div class="text-[11px] text-slate-500">Nhánh phân rã chủ yếu</div>
+                            </div>
+                            <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-3.5">
+                                <div class="text-xs text-slate-400">²²³Fr nhánh nhỏ (α ~1.4%)</div>
+                                <div id="ac-fr223-pct" class="text-lg font-mono font-bold text-actinide-cyan mt-0.5">0.7%</div>
+                                <div class="text-[11px] text-slate-500">Nhánh phân rã phụ ~1.4%</div>
+                            </div>
+                        </div>
+
+                        <!-- Thanh tiến trình rõ ràng -->
+                        <div class="bg-obsidian/90 border border-slate-800 rounded-2xl p-4 space-y-2.5 text-xs">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-radiant-bright font-semibold">²²⁷Ac còn lại / Hoạt độ tương đối</span>
+                                    <span id="ac-bar-rem-label" class="font-mono text-white">50.0%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="ac-bar-rem" class="h-full bg-gradient-to-r from-radiant to-radiant-bright transition-all duration-150" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-actinide-glow font-semibold">Tổng sản phẩm phân rã (chủ yếu ²²⁷Th + nhánh nhỏ ²²³Fr)</span>
+                                    <span id="ac-bar-prod-label" class="font-mono text-white">50.0%</span>
+                                </div>
+                                <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                    <div id="ac-bar-prod" class="h-full bg-gradient-to-r from-actinide to-actinide-cyan transition-all duration-150" style="width: 50%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHẾ ĐỘ 2: HÓA HỌC Ac3+ & PHÁT XẠ BỨC XẠ -->
+            <div id="lab-panel-ac-chem" class="hidden grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Khung Canvas thử nghiệm trực quan -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-4 sm:p-6 shadow-2xl flex flex-col justify-between">
+                    <div id="ac-chem-canvas-box" class="w-full aspect-[4/3] max-h-[430px] mx-auto relative">
+                        <canvas id="acChemCanvas" class="w-full h-full block rounded-2xl"></canvas>
+
+                        <div class="absolute top-3 left-3 bg-obsidian/90 backdrop-blur border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs pointer-events-none">
+                            <div class="text-slate-400">Thử nghiệm đang chọn: <strong id="ac-chem-badge" class="text-actinide-glow font-mono">Trạng thái oxy hóa +3 (Ac³⁺)</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Tab / Nút thử nghiệm tương tác -->
+                    <div class="mt-4 pt-4 border-t border-slate-800/80">
+                        <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Chọn thử nghiệm hóa học &amp; bức xạ:</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button id="acTabPlus3Btn" type="button" class="px-3 py-2.5 rounded-xl border border-actinide-glow bg-actinide/20 text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <i data-lucide="atom" class="w-4 h-4 text-actinide-glow"></i>
+                                <span>a. Hóa học Ac³⁺ (+3)</span>
+                            </button>
+                            <button id="acTabGlowBtn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-radiant-bright"></i>
+                                <span>b. Ánh sáng xanh nhạt</span>
+                            </button>
+                            <button id="acTabNeutronBtn" type="button" class="px-3 py-2.5 rounded-xl border border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold text-xs transition-all flex items-center justify-center gap-1.5">
+                                <i data-lucide="radio" class="w-4 h-4 text-actinide-cyan"></i>
+                                <span>c. Nguồn neutron (α, n)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột phải: Giải thích khoa học cho từng thử nghiệm -->
+                <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-radiant/15 border border-radiant/35 text-radiant-bright text-xs font-mono font-bold">
+                            HỌ ACTINI • MÔ PHỎNG HÓA LÝ 2D
+                        </div>
+
+                        <h3 id="ac-chem-title" class="text-xl font-bold text-white">Trạng Thái Oxy Hóa +3 Đặc Trưng Của Ac³⁺</h3>
+
+                        <div id="ac-chem-formula" class="font-mono text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-obsidian/90 border border-actinide-glow/30 text-actinide-glow">
+                            Ac → Ac³⁺ + 3e⁻ • Ac₂O₃, AcCl₃ (không màu trong dung dịch)
+                        </div>
+
+                        <p id="ac-chem-desc" class="text-sm text-slate-300 leading-relaxed">
+                            Trong dung dịch và phần lớn hợp chất, Actinium thể hiện trạng thái oxy hóa <span class="font-mono text-actinide-glow">+3</span> (<span class="font-mono text-white">Ac³⁺</span>) bằng cách nhường 3 electron hóa trị (<span class="font-mono text-radiant-bright">6d¹ 7s²</span>). Ion <span class="font-mono text-white">Ac³⁺</span> không màu, có tính bazơ yếu hơn <span class="font-mono text-slate-200">La³⁺</span> đôi chút và tương đồng nhiều với các nguyên tố đất hiếm / actini hóa trị +3.
+                        </p>
+
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-radiant-bright block mb-1">Nguyên tắc thực nghiệm hạt nhân:</strong>
+                            Mô phỏng 2D minh họa cơ chế vật lý – hóa học; trong thực tế, mọi mẫu Actinium đều có hoạt độ phóng xạ cao và sinh chuỗi hạt nhân con phóng xạ nên chỉ được thao tác trong buồng thao tác kín / phòng thí nghiệm hạt nhân được cấp phép.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Tính chất, Ứng dụng, Bảng đối chiếu & An toàn (#properties) -->
+    <section id="properties" class="py-16 bg-slate-900/45 border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+            <div class="text-center max-w-3xl mx-auto">
+                <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Hóa tính • Y học hạt nhân • Đối chiếu • An toàn</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1">Tính Chất, Ứng Dụng, Bảng Đối Chiếu &amp; An Toàn</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Tổng hợp các đặc điểm hóa lý trọng tâm của Actinium (Ac - 89), ứng dụng nghiên cứu và y học hiện đại, bảng đối chiếu với Lanthanum và Radium, cùng lưu ý an toàn phóng xạ.
+                </p>
+            </div>
+
+            <!-- 4 Thẻ nội dung trọng tâm -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Thẻ 1 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-actinide-glow/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-actinide/15 border border-actinide/35 flex items-center justify-center text-actinide-glow mb-4">
+                        <i data-lucide="layers" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">1. Tính Chất Vật Lý &amp; Hóa Học (Ac³⁺, So Với La³⁺)</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Actinium là kim loại trắng bạc nóng chảy ở khoảng <span class="font-mono text-actinide-cyan">~1050 °C</span> và sôi ở khoảng <span class="font-mono text-actinide-cyan">~3200 °C</span>. Trong hóa học, trạng thái <span class="font-mono text-actinide-glow">+3</span> (<span class="font-mono text-white">Ac³⁺</span>) chiếm ưu thế; do hiệu ứng co actini và khác biệt cấu trúc vỏ điện tử so với họ Lanthan, <span class="font-mono text-white">Ac³⁺</span> lớn hơn và có <strong class="text-radiant-bright">tính bazơ yếu hơn <span class="font-mono">La³⁺</span> nhẹ</strong> (thể hiện qua xu hướng thủy phân và độ tan tương đối của một số muối/hydroxit).
+                    </p>
+                </div>
+
+                <!-- Thẻ 2 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-radiant-bright/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-radiant/15 border border-radiant/35 flex items-center justify-center text-radiant-bright mb-4">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">2. Ứng Dụng Nghiên Cứu &amp; Y Học Hạt Nhân</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Actinium được dùng trong nghiên cứu vật lý hạt nhân, chuỗi phân rã phóng xạ và làm nguồn neutron thứ cấp khi kết hợp với Berili. Đáng chú ý trong y học hạt nhân hiện đại, đồng vị <strong class="text-actinide-glow font-mono">²²⁷Ac</strong> (cùng các tuyến sản xuất đồng vị) đóng vai trò <strong class="text-radiant-bright">tiền chất tạo đồng vị phát alpha <span class="font-mono">²²⁵Ac</span></strong> — một hạt nhân được nghiên cứu và ứng dụng trong liệu pháp miễn dịch / phân tử phát xạ alpha nhắm trúng đích (Targeted Alpha Therapy).
+                    </p>
+                </div>
+
+                <!-- Thẻ 3 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-actinide-cyan/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-actinide-cyan/15 border border-actinide-cyan/35 flex items-center justify-center text-actinide-cyan mb-4">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">3. Khó Khăn Điều Chế &amp; Tinh Chế</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Hàm lượng <span class="font-mono text-radiant-bright">²²⁷Ac</span> tự nhiên trong quặng urani cực kỳ thấp, trong khi tách chiết <span class="font-mono text-white">Ac³⁺</span> khỏi các nguyên tố đất hiếm và actini lân cận (như <span class="font-mono text-slate-200">La³⁺</span>, <span class="font-mono text-slate-200">Th⁴⁺</span>, <span class="font-mono text-slate-200">Ra²⁺</span>) rất phức tạp vì tính chất hóa học tương đồng. Việc sản xuất quy mô phòng thí nghiệm thường thực hiện bằng chiếu xạ neutron lên <span class="font-mono text-actinide-glow">²²⁶Ra</span> (<span class="font-mono">²²⁶Ra(n,γ)²²⁷Ra → β⁻ → ²²⁷Ac</span>) hoặc thu hồi từ các chuỗi hạt nhân chuyên dụng.
+                    </p>
+                </div>
+
+                <!-- Thẻ 4 -->
+                <div class="glass-panel rounded-3xl p-6 sm:p-7 hover:border-amber-400/45 transition-all">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/35 flex items-center justify-center text-amber-300 mb-4">
+                        <i data-lucide="shield-alert" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">4. An Toàn Phóng Xạ &amp; Sức Khỏe</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Actinium-227 có <strong class="text-radiant-bright">độc tính phóng xạ rất cao</strong>: không chỉ bản thân <span class="font-mono text-white">²²⁷Ac</span> phát xạ <span class="font-mono text-slate-200">β⁻</span> và <span class="font-mono text-slate-200">α</span>, mà các hạt nhân con cháu trong chuỗi phân rã của nó còn phát xạ <strong class="text-amber-300">alpha, beta và gamma năng lượng cao</strong>. Nếu lọt vào cơ thể qua đường hô hấp hoặc tiêu hóa, nó có thể tích lũy trong xương và gan, gây chiếu xạ nội kéo dài; ngoài ra cần che chắn bức xạ ngoài và kiểm soát nhiễm bẩn chặt chẽ.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bảng so sánh trực quan: Actinium (Ac - 89), Lanthanum (La - 57) và Radium (Ra - 88) -->
+            <div>
+                <div class="max-w-3xl mb-6">
+                    <span class="text-radiant-bright font-mono text-xs font-bold uppercase tracking-widest">Bảng đối chiếu nguyên tố</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">So Sánh Trực Quan: Actinium (Ac - 89), Lanthanum (La - 57) &amp; Radium (Ra - 88)</h3>
+                </div>
+
+                <div class="overflow-x-auto glass-panel rounded-3xl shadow-xl">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-800 bg-obsidian/85 text-xs sm:text-sm uppercase tracking-wider">
+                                <th class="py-4 px-5 text-slate-400 font-semibold">Tiêu chí</th>
+                                <th class="py-4 px-5 text-radiant-bright font-bold bg-radiant/5">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-radiant/20 border border-radiant/40 font-mono">89 Ac</span>
+                                        Actinium
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-actinide-glow font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-actinide/20 border border-actinide/40 font-mono">57 La</span>
+                                        Lanthanum (Lanthan)
+                                    </span>
+                                </th>
+                                <th class="py-4 px-5 text-actinide-cyan font-bold">
+                                    <span class="inline-flex items-center gap-2">
+                                        <span class="px-2 py-0.5 rounded bg-actinide-cyan/20 border border-actinide-cyan/40 font-mono">88 Ra</span>
+                                        Radium (Radi)
+                                    </span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/80 text-sm">
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Họ / Nhóm &amp; Chu kỳ</td>
+                                <td class="py-3.5 px-5 text-white bg-radiant/5">Mở đầu họ Actini • Chu kỳ 7</td>
+                                <td class="py-3.5 px-5 text-slate-300">Mở đầu họ Lanthan (Nhóm 3) • Chu kỳ 6</td>
+                                <td class="py-3.5 px-5 text-slate-300">Nhóm 2 (Kim loại kiềm thổ) • Chu kỳ 7</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Cấu hình electron</td>
+                                <td class="py-3.5 px-5 font-mono text-actinide-glow font-semibold bg-radiant/5">[Rn] 6d¹ 7s²</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Xe] 5d¹ 6s²</td>
+                                <td class="py-3.5 px-5 font-mono text-slate-300">[Rn] 7s²</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Trạng thái oxy hóa đặc trưng</td>
+                                <td class="py-3.5 px-5 text-white bg-radiant/5">+3 (Ac³⁺; tính bazơ yếu hơn La³⁺ nhẹ)</td>
+                                <td class="py-3.5 px-5 text-slate-300">+3 (La³⁺; bazơ mạnh nhất trong họ Lanthan)</td>
+                                <td class="py-3.5 px-5 text-slate-300">+2 (Ra²⁺; kiềm thổ, tương tự Ba²⁺)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Đồng vị &amp; Tính phóng xạ</td>
+                                <td class="py-3.5 px-5 text-radiant-bright font-semibold bg-radiant/5">Hoàn toàn phóng xạ; ²²⁷Ac (T₁/₂ ≈ 21.772 năm)</td>
+                                <td class="py-3.5 px-5 text-slate-300">¹³⁹La bền chiếm ưu thế (~99.91%), ¹³⁸La phóng xạ rất yếu (T₁/₂ ≈ 1.02×10¹¹ năm)</td>
+                                <td class="py-3.5 px-5 text-slate-300">Hoàn toàn phóng xạ; ²²⁶Ra (T₁/₂ ≈ 1600 năm, phân rã α → ²²²Rn)</td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/60 transition-colors">
+                                <td class="py-3.5 px-5 font-medium text-slate-300">Ứng dụng &amp; Lưu ý an toàn</td>
+                                <td class="py-3.5 px-5 text-slate-200 bg-radiant/5">Nghiên cứu hạt nhân, nguồn neutron (α,n), tiền chất ²²⁵Ac y học; phóng xạ cao</td>
+                                <td class="py-3.5 px-5 text-slate-300">Thấu kính quang học đặc biệt, hợp kim/pin niken-hiđrua kim loại, xúc tác; an toàn phóng xạ thông thường</td>
+                                <td class="py-3.5 px-5 text-slate-300">²²³Ra dùng có kiểm soát trong y học; nguy cơ bức xạ &amp; khí ²²²Rn cao</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Khung an toàn phóng xạ và xử lý phòng thí nghiệm rõ ràng -->
+            <div class="bg-gradient-to-r from-red-950/50 via-slate-900 to-obsidian border border-red-500/35 rounded-3xl p-6 sm:p-8">
+                <div class="flex flex-col md:flex-row items-start gap-5">
+                    <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-500/40 flex items-center justify-center text-red-400 shrink-0">
+                        <i data-lucide="shield-alert" class="w-7 h-7"></i>
+                    </div>
+                    <div class="space-y-2 flex-1">
+                        <h3 class="text-xl font-bold text-white">An Toàn Phóng Xạ &amp; Xử Lý Trong Phòng Thí Nghiệm</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Nội dung mô phỏng trên trang chỉ phục vụ mục đích học tập và trực quan hóa khoa học. Trong thực tế, <strong class="text-radiant-bright font-mono">²²⁷Ac</strong> cùng chuỗi sản phẩm phân rã của nó tiềm ẩn rủi ro phóng xạ đáng kể thông qua cả <strong class="text-white">chiếu xạ ngoài</strong> (gamma/beta/alpha từ các hạt nhân con) và <strong class="text-amber-300">nhiễm xạ nội</strong> (tích lũy trong xương và gan nếu hít hoặc nuốt phải bụi/sol khí/dung dịch). Mọi công việc thực nghiệm hoặc sản xuất liên quan đến đồng vị Actinium phải được thực hiện bởi nhân sự được đào tạo trong cơ sở hạt nhân đạt chuẩn, sử dụng hộp găng kín khí / buồng che chắn, giám sát liều cá nhân và quy trình quản lý chất thải phóng xạ theo quy định pháp luật.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer gọn gàng bằng tiếng Việt -->
+    <footer class="bg-obsidian border-t border-slate-800/80 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2.5 py-0.5 rounded bg-radiant/15 border border-radiant-bright/40 font-mono font-bold text-radiant-bright text-xs">89 Ac</span>
+                <span>Trang thông tin khoa học trực quan về nguyên tố Actinium</span>
+            </div>
+            <div class="text-xs text-slate-500">
+                Tài liệu giáo dục STEM • Mô phỏng 2D HTML5 Canvas
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript điều khiển giao diện & 3 mô phỏng HTML5 Canvas -->
+    <script>
+        // Khởi tạo biểu tượng Lucide
+        lucide.createIcons();
+
+        // Điều khiển Menu Mobile
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // =========================================================================
+        // 1. MÔ PHỎNG NGUYÊN TỬ BOHR 2D (227Ac) & PHÂN RÃ BETA TRỪ / ALPHA
+        // =========================================================================
+        const atomCanvas = document.getElementById('atomCanvas');
+        const atomCtx = atomCanvas.getContext('2d');
+        const atomWrapper = document.getElementById('atom-canvas-wrapper');
+
+        const acShells = [
+            {
+                id: 0,
+                label: 'Lớp 1 (K)',
+                electrons: 2,
+                subshell: '1s²',
+                color: '#22d3ee',
+                speed: 1.65,
+                role: 'Lớp vỏ trong cùng gồm 2 electron 1s² liên kết chặt nhất với hạt nhân +89, nằm sâu bên trong vùng lõi.'
+            },
+            {
+                id: 1,
+                label: 'Lớp 2 (L)',
+                electrons: 8,
+                subshell: '2s² 2p⁶',
+                color: '#38bdf8',
+                speed: -1.25,
+                role: 'Lớp vỏ 8 electron (2s² 2p⁶) bão hòa, tham gia che chắn điện tích hạt nhân cho các lớp vỏ phía ngoài.'
+            },
+            {
+                id: 2,
+                label: 'Lớp 3 (M)',
+                electrons: 18,
+                subshell: '3s² 3p⁶ 3d¹⁰',
+                color: '#818cf8',
+                speed: 0.98,
+                role: 'Lớp vỏ 18 electron hoàn chỉnh phân lớp 3d¹⁰, nằm ở lõi nội bên trong nguyên tử nặng Chu kỳ 7.'
+            },
+            {
+                id: 3,
+                label: 'Lớp 4 (N)',
+                electrons: 32,
+                subshell: '4s² 4p⁶ 4d¹⁰ 4f¹⁴',
+                color: '#34d399',
+                speed: -0.78,
+                role: 'Lớp vỏ chứa đủ 32 electron (bao gồm phân lớp 4f¹⁴), đặc trưng cho cấu trúc các nguyên tố nặng.'
+            },
+            {
+                id: 4,
+                label: 'Lớp 5 (O)',
+                electrons: 18,
+                subshell: '5s² 5p⁶ 5d¹⁰',
+                color: '#c084fc',
+                speed: 0.62,
+                role: 'Lớp vỏ 18 electron nằm giữa lớp 4f¹⁴ và lớp vỏ 6s² 6p⁶ 6d¹.'
+            },
+            {
+                id: 5,
+                label: 'Lớp 6 (P • 6s² 6p⁶ 6d¹)',
+                electrons: 9,
+                subshell: '6s² 6p⁶ 6d¹',
+                color: '#a855f7',
+                speed: -0.48,
+                role: 'Lớp 6 của Actinium có 9 electron (6s² 6p⁶ 6d¹); electron 6d¹ cùng hai electron 7s² ở lớp 7 tạo nên hóa trị +3 (Ac³⁺) đặc trưng của nguyên tố mở đầu họ Actini.'
+            },
+            {
+                id: 6,
+                label: 'Lớp 7 (Q • Hóa trị 7s²)',
+                electrons: 2,
+                subshell: '7s²',
+                color: '#7dd3fc',
+                speed: 0.36,
+                role: 'Khi hình thành liên kết hóa học, Actinium nhường 3 electron hóa trị thuộc phân lớp 6d¹ và 7s² để đạt cấu hình lõi bền vững của Radon và tạo ion dương Ac³⁺ — trạng thái oxy hóa đặc trưng và gần như duy nhất của Actinium trong dung dịch và hợp chất.'
+            }
+        ];
+
+        let isAcPlaying = true;
+        let acSpeed = 1.0;
+        let selectedAcShell = 6; // Mặc định hiển thị vai trò hóa trị 6d¹ 7s² -> Ac³⁺
+        let lastAcAtomTs = 0;
+        let acShellAngles = acShells.map((_, i) => i * 0.78);
+
+        // Trạng thái hạt nhân: 'ac227' | 'th227_beta' | 'fr223_alpha'
+        let acNucleusMode = 'ac227';
+        let acEmittedParticle = null; // { x, y, vx, vy, kind: 'beta' | 'alpha', trail: [] }
+        let acShockwave = { radius: 0, alpha: 0, rgb: '192, 132, 252' };
+
+        // 64 nucleon đại diện trong hạt nhân
+        const acNucleons = [];
+        for (let i = 0; i < 64; i++) {
+            const r = Math.sqrt(i / 64) * 15;
+            const theta = i * 2.39996;
+            acNucleons.push({
+                x: Math.cos(theta) * r,
+                y: Math.sin(theta) * r,
+                isProton: i < 25
+            });
+        }
+
+        const acShellGridEl = document.getElementById('ac-shell-grid');
+        const acShellInfoEl = document.getElementById('ac-shell-info');
+        const acAtomTitleEl = document.getElementById('ac-atom-title');
+        const acAtomSubEl = document.getElementById('ac-atom-sub');
+        const acNucleusHeadingEl = document.getElementById('ac-nucleus-heading');
+        const acNucleusBadgeEl = document.getElementById('ac-nucleus-badge');
+        const acProtonValEl = document.getElementById('ac-proton-val');
+        const acProtonSubEl = document.getElementById('ac-proton-sub');
+        const acNeutronValEl = document.getElementById('ac-neutron-val');
+        const acNeutronSubEl = document.getElementById('ac-neutron-sub');
+        const acDecayEquationBoxEl = document.getElementById('ac-decay-equation-box');
+
+        function renderAcShellGrid() {
+            acShellGridEl.innerHTML = '';
+            acShells.forEach((shell, idx) => {
+                const isSel = selectedAcShell === idx;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `px-2.5 py-2 rounded-xl border text-left transition-all ${
+                    isSel
+                        ? 'bg-slate-800 border-actinide-glow shadow-md'
+                        : 'bg-obsidian/80 hover:bg-slate-900 border-slate-800'
+                }`;
+                const shortName = shell.label.split(' ')[0] + ' ' + shell.label.split(' ')[1];
+                btn.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${shell.color}; box-shadow: 0 0 6px ${shell.color}"></span>
+                        <span class="text-[11px] font-bold text-white truncate">${shortName}</span>
+                    </div>
+                    <div class="font-mono text-xs text-actinide-glow mt-1">${shell.electrons} e⁻</div>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedAcShell = idx;
+                    renderAcShellGrid();
+                    acShellInfoEl.innerHTML = `<strong class="text-actinide-glow block mb-1">${shell.label} — ${shell.electrons} electron (<span class="font-mono">${shell.subshell}</span>):</strong>${shell.role}`;
+                });
+                acShellGridEl.appendChild(btn);
+            });
+        }
+
+        function syncAcNucleusUI(mode) {
+            acNucleusMode = mode;
+            if (mode === 'ac227') {
+                acNucleusHeadingEl.textContent = 'Hạt nhân ²²⁷Ac';
+                acNucleusBadgeEl.textContent = 'Z = 89 • A = 227';
+                acNucleusBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-radiant/15 text-radiant-bright border border-radiant/35';
+                acProtonValEl.textContent = '89';
+                acProtonSubEl.textContent = 'Điện tích hạt nhân +89';
+                acNeutronValEl.textContent = '138';
+                acNeutronSubEl.textContent = 'Số khối A = 227';
+                acAtomTitleEl.textContent = 'Hạt nhân ²²⁷Ac (89 p⁺, 138 n⁰) • 89 e⁻';
+                acAtomSubEl.textContent = '7 lớp vỏ: 2, 8, 18, 32, 18, 9, 2 (hóa trị 6d¹ 7s²)';
+                acDecayEquationBoxEl.innerHTML = `<strong class="text-radiant-bright block mb-1">Hai nhánh phân rã của ²²⁷Ac (T₁/₂ ≈ 21.772 năm):</strong>Nhánh chủ yếu (~98.6%) là phân rã Beta trừ <strong class="text-white font-mono">²²⁷Ac → ²²⁷Th + β⁻ + ν̄ₑ</strong> (1 neutron biến thành proton, số hiệu tăng từ 89 lên 90); nhánh phụ (~1.4%) là phân rã Alpha <strong class="text-actinide-glow font-mono">²²⁷Ac → ²²³Fr + α</strong> (giảm 2 proton và 2 neutron, số hiệu giảm từ 89 xuống 87).`;
+            } else if (mode === 'th227_beta') {
+                acNucleusHeadingEl.textContent = 'Hạt nhân con ²²⁷Th (Sau phân rã β⁻)';
+                acNucleusBadgeEl.textContent = 'Z = 90 • A = 227';
+                acNucleusBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-radiant/20 text-radiant-bright border border-radiant-bright/50';
+                acProtonValEl.textContent = '90';
+                acProtonSubEl.textContent = 'Tăng +1 proton (n⁰ → p⁺ + β⁻ + ν̄ₑ)';
+                acNeutronValEl.textContent = '137';
+                acNeutronSubEl.textContent = 'Giảm 1 neutron (số khối A = 227)';
+                acAtomTitleEl.textContent = 'Hạt nhân con ²²⁷Th (90 p⁺, 137 n⁰) + β⁻ + ν̄ₑ';
+                acAtomSubEl.textContent = '²²⁷Ac → ²²⁷Th + β⁻ + ν̄ₑ • Nhánh chủ yếu (~98.6%)';
+                acDecayEquationBoxEl.innerHTML = `<strong class="text-radiant-bright block mb-1">Nhánh chủ yếu (~98.6%): ²²⁷Ac → ²²⁷Th + β⁻ + ν̄ₑ</strong>Một neutron trong hạt nhân biến đổi thành proton, giải phóng hạt β⁻ và phản neutrino ν̄ₑ, đưa số hiệu nguyên tử từ 89 lên 90 (Thori-227).`;
+            } else if (mode === 'fr223_alpha') {
+                acNucleusHeadingEl.textContent = 'Hạt nhân con ²²³Fr (Sau phân rã α)';
+                acNucleusBadgeEl.textContent = 'Z = 87 • A = 223';
+                acNucleusBadgeEl.className = 'text-[11px] font-mono px-2.5 py-0.5 rounded bg-actinide/20 text-actinide-glow border border-actinide-glow/50';
+                acProtonValEl.textContent = '87';
+                acProtonSubEl.textContent = 'Giảm 2 proton (theo hạt α)';
+                acNeutronValEl.textContent = '136';
+                acNeutronSubEl.textContent = 'Giảm 2 neutron (số khối A = 223)';
+                acAtomTitleEl.textContent = 'Hạt nhân con ²²³Fr (87 p⁺, 136 n⁰) + Hạt α';
+                acAtomSubEl.textContent = '²²⁷Ac → ²²³Fr + α • Nhánh phụ (~1.4%)';
+                acDecayEquationBoxEl.innerHTML = `<strong class="text-actinide-glow block mb-1">Nhánh phụ (~1.4%): ²²⁷Ac → ²²³Fr + α</strong>Hạt nhân phát ra hạt alpha (⁴He²⁺), làm số proton giảm còn 87 và số neutron còn 136, tạo Francium-223.`;
+            }
+        }
+
+        document.getElementById('emitAcBetaBtn').addEventListener('click', () => {
+            const w = atomWrapper.clientWidth || 460;
+            const h = atomWrapper.clientHeight || 460;
+            const cx = w / 2;
+            const cy = h / 2;
+            const ang = -0.52;
+            const spd = 290;
+
+            acEmittedParticle = {
+                x: cx,
+                y: cy,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                kind: 'beta',
+                trail: []
+            };
+            acShockwave = { radius: 18, alpha: 0.95, rgb: '192, 132, 252' };
+            syncAcNucleusUI('th227_beta');
+        });
+
+        document.getElementById('emitAcAlphaBtn').addEventListener('click', () => {
+            const w = atomWrapper.clientWidth || 460;
+            const h = atomWrapper.clientHeight || 460;
+            const cx = w / 2;
+            const cy = h / 2;
+            const ang = -0.78;
+            const spd = 240;
+
+            acEmittedParticle = {
+                x: cx,
+                y: cy,
+                vx: Math.cos(ang) * spd,
+                vy: Math.sin(ang) * spd,
+                kind: 'alpha',
+                trail: []
+            };
+            acShockwave = { radius: 18, alpha: 0.95, rgb: '34, 211, 238' };
+            syncAcNucleusUI('fr223_alpha');
+        });
+
+        document.getElementById('resetAc227Btn').addEventListener('click', () => {
+            acEmittedParticle = null;
+            acShockwave = { radius: 0, alpha: 0, rgb: '192, 132, 252' };
+            syncAcNucleusUI('ac227');
+        });
+
+        function resizeAtomCanvas() {
+            const rect = atomWrapper.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            atomCanvas.width = rect.width * dpr;
+            atomCanvas.height = rect.height * dpr;
+            atomCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawAtom(timestamp) {
+            if (!lastAcAtomTs) lastAcAtomTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastAcAtomTs) / 1000);
+            lastAcAtomTs = timestamp;
+
+            const width = atomWrapper.clientWidth;
+            const height = atomWrapper.clientHeight;
+            const cx = width / 2;
+            const cy = height / 2;
+            const maxRadius = Math.min(cx, cy) - 20;
+            const innerStart = Math.max(24, maxRadius * 0.17);
+            const ringStep = (maxRadius - innerStart) / (acShells.length - 1);
+
+            atomCtx.clearRect(0, 0, width, height);
+
+            // Trục tọa độ nền
+            atomCtx.strokeStyle = 'rgba(148, 163, 184, 0.06)';
+            atomCtx.lineWidth = 1;
+            atomCtx.beginPath();
+            atomCtx.moveTo(cx, 12);
+            atomCtx.lineTo(cx, height - 12);
+            atomCtx.moveTo(12, cy);
+            atomCtx.lineTo(width - 12, cy);
+            atomCtx.stroke();
+
+            if (isAcPlaying) {
+                acShells.forEach((s, i) => {
+                    acShellAngles[i] += s.speed * acSpeed * dt;
+                });
+            }
+
+            // Sóng lan tỏa phân rã
+            if (acShockwave.alpha > 0) {
+                acShockwave.radius += dt * 195;
+                acShockwave.alpha = Math.max(0, acShockwave.alpha - dt * 0.75);
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, acShockwave.radius, 0, Math.PI * 2);
+                atomCtx.strokeStyle = `rgba(${acShockwave.rgb}, ${acShockwave.alpha})`;
+                atomCtx.lineWidth = 3.5;
+                atomCtx.stroke();
+            }
+
+            // Vẽ 7 lớp vỏ & electron
+            acShells.forEach((shell, idx) => {
+                const r = innerStart + idx * ringStep;
+                const isSel = selectedAcShell === idx;
+
+                atomCtx.beginPath();
+                atomCtx.arc(cx, cy, r, 0, Math.PI * 2);
+                atomCtx.strokeStyle = isSel ? shell.color : 'rgba(148, 163, 184, 0.22)';
+                atomCtx.lineWidth = isSel ? 2.2 : 1.1;
+                atomCtx.stroke();
+
+                const eRadius = (idx === 5 || idx === 6) ? 4.1 : (shell.electrons > 20 ? 2.4 : 2.9);
+                for (let e = 0; e < shell.electrons; e++) {
+                    const theta = acShellAngles[idx] + (e * Math.PI * 2) / shell.electrons;
+                    const ex = cx + Math.cos(theta) * r;
+                    const ey = cy + Math.sin(theta) * r;
+
+                    atomCtx.beginPath();
+                    atomCtx.arc(ex, ey, isSel ? eRadius + 1 : eRadius, 0, Math.PI * 2);
+                    atomCtx.fillStyle = shell.color;
+                    atomCtx.fill();
+                }
+            });
+
+            // Hào quang hạt nhân
+            const nucGrad = atomCtx.createRadialGradient(cx, cy, 2, cx, cy, 25);
+            nucGrad.addColorStop(0, 'rgba(168, 85, 247, 0.65)');
+            nucGrad.addColorStop(0.6, 'rgba(56, 189, 248, 0.22)');
+            nucGrad.addColorStop(1, 'rgba(7, 11, 20, 0)');
+            atomCtx.beginPath();
+            atomCtx.arc(cx, cy, 25, 0, Math.PI * 2);
+            atomCtx.fillStyle = nucGrad;
+            atomCtx.fill();
+
+            // Vẽ nucleon
+            acNucleons.forEach(n => {
+                atomCtx.beginPath();
+                atomCtx.arc(cx + n.x * 0.85, cy + n.y * 0.85, 2.8, 0, Math.PI * 2);
+                atomCtx.fillStyle = n.isProton ? '#fb7185' : '#cbd5e1';
+                atomCtx.fill();
+            });
+
+            // Nhãn hạt nhân
+            const nucTxt = acNucleusMode === 'ac227' ? '²²⁷Ac' : (acNucleusMode === 'th227_beta' ? '²²⁷Th' : '²²³Fr');
+            atomCtx.fillStyle = '#ffffff';
+            atomCtx.font = 'bold 10px "JetBrains Mono", monospace';
+            atomCtx.textAlign = 'center';
+            atomCtx.textBaseline = 'middle';
+            atomCtx.fillText(nucTxt, cx, cy);
+
+            // Vẽ hạt phát ra (β⁻ + ν̄ₑ hoặc α) kèm vệt
+            if (acEmittedParticle) {
+                acEmittedParticle.trail.push({ x: acEmittedParticle.x, y: acEmittedParticle.y });
+                if (acEmittedParticle.trail.length > 26) acEmittedParticle.trail.shift();
+
+                acEmittedParticle.x += acEmittedParticle.vx * dt;
+                acEmittedParticle.y += acEmittedParticle.vy * dt;
+
+                const trailRgb = acEmittedParticle.kind === 'beta' ? '192, 132, 252' : '34, 211, 238';
+                for (let t = 0; t < acEmittedParticle.trail.length; t++) {
+                    const pt = acEmittedParticle.trail[t];
+                    const ratio = (t + 1) / acEmittedParticle.trail.length;
+                    atomCtx.beginPath();
+                    atomCtx.arc(pt.x, pt.y, 4 * ratio, 0, Math.PI * 2);
+                    atomCtx.fillStyle = `rgba(${trailRgb}, ${ratio * 0.6})`;
+                    atomCtx.fill();
+                }
+
+                const px = acEmittedParticle.x;
+                const py = acEmittedParticle.y;
+                if (acEmittedParticle.kind === 'beta') {
+                    atomCtx.beginPath();
+                    atomCtx.arc(px, py, 4.5, 0, Math.PI * 2);
+                    atomCtx.fillStyle = '#e879f9';
+                    atomCtx.fill();
+
+                    atomCtx.fillStyle = '#e879f9';
+                    atomCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    atomCtx.textAlign = 'left';
+                    atomCtx.fillText('β⁻ + ν̄ₑ', Math.min(width - 80, px + 10), Math.max(20, py - 8));
+                } else {
+                    const alphaDots = [
+                        { dx: -3.5, dy: -3.5, p: true },
+                        { dx: 3.5,  dy: 3.5,  p: true },
+                        { dx: 3.5,  dy: -3.5, p: false },
+                        { dx: -3.5, dy: 3.5,  p: false }
+                    ];
+                    alphaDots.forEach(o => {
+                        atomCtx.beginPath();
+                        atomCtx.arc(px + o.dx, py + o.dy, 3.2, 0, Math.PI * 2);
+                        atomCtx.fillStyle = o.p ? '#fb7185' : '#f8fafc';
+                        atomCtx.fill();
+                    });
+
+                    atomCtx.fillStyle = '#22d3ee';
+                    atomCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    atomCtx.textAlign = 'left';
+                    atomCtx.fillText('α (⁴He²⁺)', Math.min(width - 85, px + 10), Math.max(20, py - 8));
+                }
+
+                if (px > width + 30 || py < -30 || px < -30 || py > height + 30) {
+                    acEmittedParticle.x = cx;
+                    acEmittedParticle.y = cy;
+                    acEmittedParticle.trail = [];
+                }
+            }
+
+            requestAnimationFrame(drawAtom);
+        }
+
+        // Nhấp chọn lớp vỏ trực tiếp trên canvas
+        atomCanvas.addEventListener('click', (e) => {
+            const rect = atomCanvas.getBoundingClientRect();
+            const dist = Math.hypot((e.clientX - rect.left) - rect.width / 2, (e.clientY - rect.top) - rect.height / 2);
+            const maxRadius = Math.min(rect.width / 2, rect.height / 2) - 20;
+            const innerStart = Math.max(24, maxRadius * 0.17);
+            const ringStep = (maxRadius - innerStart) / (acShells.length - 1);
+
+            let closest = -1;
+            let minDiff = 16;
+            acShells.forEach((_, idx) => {
+                const diff = Math.abs(dist - (innerStart + idx * ringStep));
+                if (diff < minDiff) {
+                    minDiff = diff;
+                    closest = idx;
+                }
+            });
+
+            if (closest !== -1) {
+                selectedAcShell = closest;
+                renderAcShellGrid();
+                const s = acShells[closest];
+                acShellInfoEl.innerHTML = `<strong class="text-actinide-glow block mb-1">${s.label} — ${s.electrons} electron (<span class="font-mono">${s.subshell}</span>):</strong>${s.role}`;
+            }
+        });
+
+        const toggleAcAtomBtn = document.getElementById('toggleAcAtomBtn');
+        const acSpeedSlider = document.getElementById('acSpeedSlider');
+        const acSpeedText = document.getElementById('acSpeedText');
+
+        toggleAcAtomBtn.addEventListener('click', () => {
+            isAcPlaying = !isAcPlaying;
+            toggleAcAtomBtn.innerHTML = isAcPlaying
+                ? `<i data-lucide="pause" class="w-4 h-4"></i><span>Tạm dừng</span>`
+                : `<i data-lucide="play" class="w-4 h-4"></i><span>Tiếp tục</span>`;
+            lucide.createIcons();
+        });
+
+        acSpeedSlider.addEventListener('input', (e) => {
+            acSpeed = parseFloat(e.target.value);
+            acSpeedText.textContent = acSpeed.toFixed(1) + 'x';
+        });
+
+        // =========================================================================
+        // 2. PHÒNG THÍ NGHIỆM ẢO 2D (#lab) — CHUYỂN ĐỔI 2 CHẾ ĐỘ
+        // =========================================================================
+        const labModeDecayAcBtn = document.getElementById('labModeDecayAcBtn');
+        const labModeChemAcBtn = document.getElementById('labModeChemAcBtn');
+        const labPanelAcDecay = document.getElementById('lab-panel-ac-decay');
+        const labPanelAcChem = document.getElementById('lab-panel-ac-chem');
+
+        labModeDecayAcBtn.addEventListener('click', () => {
+            labPanelAcDecay.classList.remove('hidden');
+            labPanelAcChem.classList.add('hidden');
+            labModeDecayAcBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-radiant to-actinide-cyan text-slate-950 shadow-md transition-all flex items-center gap-2';
+            labModeChemAcBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeAcDecayCanvas();
+        });
+
+        labModeChemAcBtn.addEventListener('click', () => {
+            labPanelAcChem.classList.remove('hidden');
+            labPanelAcDecay.classList.add('hidden');
+            labModeChemAcBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-radiant to-actinide-cyan text-slate-950 shadow-md transition-all flex items-center gap-2';
+            labModeDecayAcBtn.className = 'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all flex items-center gap-2';
+            resizeAcChemCanvas();
+        });
+
+        // --- Chế độ 1: Phân rã & Hoạt độ 227Ac (T1/2 ≈ 21.772 năm) ---
+        const acDecayCanvas = document.getElementById('acDecayCanvas');
+        const acDecayCtx = acDecayCanvas.getContext('2d');
+        const acDecayCanvasBox = document.getElementById('ac-decay-canvas-box');
+        const acTimeSlider = document.getElementById('acTimeSlider');
+        const acTimeReadout = document.getElementById('acTimeReadout');
+        const acRemPctEl = document.getElementById('ac-rem-pct');
+        const acRelActEl = document.getElementById('ac-rel-act');
+        const acCyclesLabelEl = document.getElementById('ac-cycles-label');
+        const acTh227PctEl = document.getElementById('ac-th227-pct');
+        const acFr223PctEl = document.getElementById('ac-fr223-pct');
+        const acBarRemLabel = document.getElementById('ac-bar-rem-label');
+        const acBarProdLabel = document.getElementById('ac-bar-prod-label');
+        const acBarRem = document.getElementById('ac-bar-rem');
+        const acBarProd = document.getElementById('ac-bar-prod');
+
+        const HALF_LIFE_AC227_YEARS = 21.772;
+        const acSampleNodes = [];
+        for (let i = 0; i < 120; i++) {
+            acSampleNodes.push({
+                nx: ((i % 15) + 0.5) / 15,
+                ny: (Math.floor(i / 15) + 0.5) / 8,
+                threshold: (i + 0.5) / 120,
+                isAlphaBranch: (i % 71 === 0) // ~1.4% nhánh α (223Fr) so với ~98.6% nhánh β⁻ (227Th)
+            });
+        }
+
+        function updateAcDecaySim() {
+            const cycles = parseFloat(acTimeSlider.value);
+            const years = cycles * HALF_LIFE_AC227_YEARS;
+            const remFrac = Math.pow(0.5, cycles);
+            const prodFrac = 1 - remFrac;
+            const th227Pct = prodFrac * 0.986 * 100;
+            const fr223Pct = prodFrac * 0.014 * 100;
+
+            acTimeReadout.textContent = `${years.toFixed(1)} năm (${cycles.toFixed(2)} T₁/₂)`;
+            acRemPctEl.textContent = `${(remFrac * 100).toFixed(1)}%`;
+            acRelActEl.textContent = `${(remFrac * 100).toFixed(1)}%`;
+            acCyclesLabelEl.textContent = `${cycles.toFixed(2)} chu kỳ bán rã`;
+            acTh227PctEl.textContent = `${th227Pct.toFixed(1)}%`;
+            acFr223PctEl.textContent = `${fr223Pct.toFixed(1)}%`;
+
+            acBarRemLabel.textContent = `${(remFrac * 100).toFixed(1)}%`;
+            acBarProdLabel.textContent = `${(prodFrac * 100).toFixed(1)}%`;
+            acBarRem.style.width = `${(remFrac * 100).toFixed(1)}%`;
+            acBarProd.style.width = `${(prodFrac * 100).toFixed(1)}%`;
+
+            renderAcDecayCanvas(prodFrac);
+        }
+
+        function resizeAcDecayCanvas() {
+            const rect = acDecayCanvasBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            acDecayCanvas.width = rect.width * dpr;
+            acDecayCanvas.height = rect.height * dpr;
+            acDecayCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            updateAcDecaySim();
+        }
+
+        function renderAcDecayCanvas(prodFrac) {
+            const width = acDecayCanvasBox.clientWidth;
+            const height = acDecayCanvasBox.clientHeight;
+            if (width === 0 || height === 0) return;
+
+            acDecayCtx.clearRect(0, 0, width, height);
+
+            const padX = 34;
+            const padT = 62;
+            const padB = 34;
+            const w = width - padX * 2;
+            const h = height - padT - padB;
+
+            acDecayCtx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+            acDecayCtx.lineWidth = 1.5;
+            acDecayCtx.beginPath();
+            acDecayCtx.roundRect(padX, padT, w, h, 16);
+            acDecayCtx.stroke();
+
+            acSampleNodes.forEach((node, idx) => {
+                const isDecayed = node.threshold <= prodFrac;
+                const jx = Math.sin(idx * 17.31) * 5;
+                const jy = Math.cos(idx * 41.89) * 5;
+                const x = padX + node.nx * w + jx;
+                const y = padT + node.ny * h + jy;
+
+                acDecayCtx.beginPath();
+                acDecayCtx.arc(x, y, 5.2, 0, Math.PI * 2);
+                if (!isDecayed) {
+                    acDecayCtx.fillStyle = '#c084fc'; // 227Ac còn lại
+                } else {
+                    acDecayCtx.fillStyle = node.isAlphaBranch ? '#22d3ee' : '#38bdf8'; // 227Th (β⁻) hoặc 223Fr (α)
+                }
+                acDecayCtx.fill();
+            });
+
+            acDecayCtx.fillStyle = '#94a3b8';
+            acDecayCtx.font = '11px "Inter", sans-serif';
+            acDecayCtx.textAlign = 'center';
+            acDecayCtx.fillText('120 hạt nhân đại diện (Tím: ²²⁷Ac còn lại • Xanh lam: ²²⁷Th qua β⁻ ~98.6% • Xanh ngọc: ²²³Fr qua α ~1.4%)', width / 2, height - 12);
+        }
+
+        acTimeSlider.addEventListener('input', updateAcDecaySim);
+
+        // --- Chế độ 2: Hóa học Ac3+ & Phát xạ bức xạ ---
+        const acChemCanvas = document.getElementById('acChemCanvas');
+        const acChemCtx = acChemCanvas.getContext('2d');
+        const acChemCanvasBox = document.getElementById('ac-chem-canvas-box');
+        const acTabPlus3Btn = document.getElementById('acTabPlus3Btn');
+        const acTabGlowBtn = document.getElementById('acTabGlowBtn');
+        const acTabNeutronBtn = document.getElementById('acTabNeutronBtn');
+        const acChemBadgeEl = document.getElementById('ac-chem-badge');
+        const acChemTitleEl = document.getElementById('ac-chem-title');
+        const acChemFormulaEl = document.getElementById('ac-chem-formula');
+        const acChemDescEl = document.getElementById('ac-chem-desc');
+
+        let activeAcChemTab = 'plus3'; // 'plus3' | 'glow' | 'neutron'
+        let lastAcChemTs = 0;
+
+        const acWaveParticles = [];
+        for (let i = 0; i < 34; i++) {
+            acWaveParticles.push({
+                rx: 0.12 + Math.random() * 0.76,
+                ry: 0.18 + Math.random() * 0.64,
+                vx: (Math.random() - 0.5) * 0.25,
+                vy: (Math.random() - 0.5) * 0.25,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        function setAcChemTab(tab) {
+            activeAcChemTab = tab;
+
+            acTabPlus3Btn.className = 'px-3 py-2.5 rounded-xl border text-xs transition-all flex items-center justify-center gap-1.5 ' +
+                (tab === 'plus3'
+                    ? 'border-actinide-glow bg-actinide/20 text-white font-bold shadow-md'
+                    : 'border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold');
+
+            acTabGlowBtn.className = 'px-3 py-2.5 rounded-xl border text-xs transition-all flex items-center justify-center gap-1.5 ' +
+                (tab === 'glow'
+                    ? 'border-radiant-bright bg-radiant/20 text-white font-bold shadow-md'
+                    : 'border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold');
+
+            acTabNeutronBtn.className = 'px-3 py-2.5 rounded-xl border text-xs transition-all flex items-center justify-center gap-1.5 ' +
+                (tab === 'neutron'
+                    ? 'border-actinide-cyan bg-actinide-cyan/20 text-white font-bold shadow-md'
+                    : 'border-slate-800 bg-obsidian/80 hover:bg-slate-900 text-slate-300 font-semibold');
+
+            if (tab === 'plus3') {
+                acChemBadgeEl.textContent = 'Trạng thái oxy hóa +3 (Ac³⁺)';
+                acChemTitleEl.textContent = 'Trạng Thái Oxy Hóa +3 Đặc Trưng Của Ac³⁺';
+                acChemFormulaEl.textContent = 'Ac → Ac³⁺ + 3e⁻ • Ac₂O₃, AcCl₃ (không màu trong dung dịch)';
+                acChemDescEl.innerHTML = 'Trong dung dịch và phần lớn hợp chất, Actinium thể hiện trạng thái oxy hóa <span class="font-mono text-actinide-glow">+3</span> (<span class="font-mono text-white">Ac³⁺</span>) bằng cách nhường 3 electron hóa trị (<span class="font-mono text-radiant-bright">6d¹ 7s²</span>). Ion <span class="font-mono text-white">Ac³⁺</span> không màu, có tính bazơ yếu hơn <span class="font-mono text-slate-200">La³⁺</span> đôi chút và tương đồng nhiều với các nguyên tố đất hiếm / actini hóa trị +3.';
+            } else if (tab === 'glow') {
+                acChemBadgeEl.textContent = 'Ánh sáng xanh nhạt do ion hóa không khí';
+                acChemTitleEl.textContent = 'Phát Quang Xanh Nhạt Trong Bóng Tối Do Ion Hóa Không Khí';
+                acChemFormulaEl.textContent = 'Bức xạ ion hóa (α / β⁻ / γ) → kích thích & ion hóa phân tử không khí';
+                acChemDescEl.innerHTML = 'Khi có hoạt độ phóng xạ cao, các hạt bức xạ ion hóa và kích thích phân tử khí trong không khí xung quanh (như nitơ/oxy), tạo ra <strong class="text-actinide-glow">ánh sáng xanh nhạt dịu</strong> khi quan sát trong môi trường tối. Hiện tượng này phản ánh mật độ ion hóa mạnh quanh nguồn phóng xạ chứ không phải tính chất quang học thông thường của kim loại trơ.';
+            } else {
+                acChemBadgeEl.textContent = 'Nguồn neutron thứ cấp tương tác với Be (α, n)';
+                acChemTitleEl.textContent = 'Nguồn Neutron Thứ Cấp Khi Tương Tác Với Berili (α, n)';
+                acChemFormulaEl.textContent = '⁹Be + α → ¹²C + n⁰ (neutron thứ cấp từ hạt α của chuỗi phân rã)';
+                acChemDescEl.innerHTML = 'Khi hạt alpha từ chuỗi phân rã của Actinium và các hạt nhân con va chạm vào hạt nhân <span class="font-mono text-white">⁹Be</span>, phản ứng hạt nhân <span class="font-mono text-actinide-cyan">(α, n)</span> giải phóng <strong class="text-actinide-glow">neutron thứ cấp</strong>. Đặc tính này từng được khai thác làm nguồn neutron nhỏ gọn cho nghiên cứu và hiệu chuẩn đầu dò.';
+            }
+        }
+
+        acTabPlus3Btn.addEventListener('click', () => setAcChemTab('plus3'));
+        acTabGlowBtn.addEventListener('click', () => setAcChemTab('glow'));
+        acTabNeutronBtn.addEventListener('click', () => setAcChemTab('neutron'));
+
+        function resizeAcChemCanvas() {
+            const rect = acChemCanvasBox.getBoundingClientRect();
+            if (rect.width === 0) return;
+            const dpr = window.devicePixelRatio || 1;
+            acChemCanvas.width = rect.width * dpr;
+            acChemCanvas.height = rect.height * dpr;
+            acChemCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function drawAcChemSimulation(timestamp) {
+            if (!lastAcChemTs) lastAcChemTs = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastAcChemTs) / 1000);
+            lastAcChemTs = timestamp;
+
+            if (!labPanelAcChem.classList.contains('hidden')) {
+                const width = acChemCanvasBox.clientWidth;
+                const height = acChemCanvasBox.clientHeight;
+                acChemCtx.clearRect(0, 0, width, height);
+
+                const padX = 34;
+                const padT = 58;
+                const padB = 34;
+                const bx = padX + 16;
+                const by = padT + 14;
+                const bw = width - (padX + 16) * 2;
+                const bh = height - padT - padB - 18;
+
+                acChemCtx.strokeStyle = 'rgba(148, 163, 184, 0.24)';
+                acChemCtx.lineWidth = 2;
+                acChemCtx.beginPath();
+                acChemCtx.roundRect(bx, by, bw, bh, 16);
+                acChemCtx.stroke();
+
+                const midX = bx + bw / 2;
+                const midY = by + bh / 2;
+
+                if (activeAcChemTab === 'plus3') {
+                    // Dung dịch trong suốt + các cụm ion Ac3+ (3+ rõ nét)
+                    acChemCtx.fillStyle = 'rgba(56, 189, 248, 0.08)';
+                    acChemCtx.fillRect(bx + 2, by + bh * 0.25, bw - 4, bh * 0.75 - 2);
+
+                    const ions = [
+                        { fx: 0.25, fy: 0.45 },
+                        { fx: 0.50, fy: 0.62 },
+                        { fx: 0.75, fy: 0.44 }
+                    ];
+                    ions.forEach((ion, idx) => {
+                        const ix = bx + ion.fx * bw;
+                        const iy = by + ion.fy * bh + Math.sin(timestamp * 0.003 + idx) * 5;
+
+                        acChemCtx.beginPath();
+                        acChemCtx.arc(ix, iy, 18, 0, Math.PI * 2);
+                        acChemCtx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+                        acChemCtx.fill();
+                        acChemCtx.strokeStyle = '#7dd3fc';
+                        acChemCtx.lineWidth = 1.8;
+                        acChemCtx.stroke();
+
+                        acChemCtx.fillStyle = '#ffffff';
+                        acChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                        acChemCtx.textAlign = 'center';
+                        acChemCtx.textBaseline = 'middle';
+                        acChemCtx.fillText('Ac³⁺', ix, iy);
+                    });
+
+                    acChemCtx.fillStyle = '#7dd3fc';
+                    acChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    acChemCtx.textAlign = 'center';
+                    acChemCtx.fillText('DUNG DỊCH CHỨA ION Ac³⁺ KHÔNG MÀU (HÓA TRỊ +3)', midX, by + bh - 14);
+                } else if (activeAcChemTab === 'glow') {
+                    // Vầng sáng xanh nhạt tỏa ra từ nguồn phóng xạ ion hóa không khí
+                    const pulse = 0.85 + 0.15 * Math.sin(timestamp * 0.004);
+                    const grad = acChemCtx.createRadialGradient(midX, midY, 6, midX, midY, Math.min(bw, bh) * 0.45 * pulse);
+                    grad.addColorStop(0, 'rgba(125, 211, 252, 0.62)');
+                    grad.addColorStop(0.45, 'rgba(56, 189, 248, 0.24)');
+                    grad.addColorStop(0.8, 'rgba(168, 85, 247, 0.12)');
+                    grad.addColorStop(1, 'rgba(7, 11, 20, 0)');
+
+                    acChemCtx.fillStyle = grad;
+                    acChemCtx.fillRect(bx + 2, by + 2, bw - 4, bh - 4);
+
+                    acWaveParticles.forEach((p) => {
+                        p.phase += dt * 3.5;
+                        p.rx += p.vx * dt;
+                        p.ry += p.vy * dt;
+                        if (p.rx < 0.08 || p.rx > 0.92) p.vx *= -1;
+                        if (p.ry < 0.12 || p.ry > 0.85) p.vy *= -1;
+
+                        const px = bx + p.rx * bw;
+                        const py = by + p.ry * bh;
+                        const alpha = 0.3 + 0.7 * Math.abs(Math.sin(p.phase));
+                        acChemCtx.beginPath();
+                        acChemCtx.arc(px, py, 3, 0, Math.PI * 2);
+                        acChemCtx.fillStyle = `rgba(125, 211, 252, ${alpha})`;
+                        acChemCtx.fill();
+                    });
+
+                    acChemCtx.fillStyle = '#bae6fd';
+                    acChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    acChemCtx.textAlign = 'center';
+                    acChemCtx.fillText('ÁNH SÁNG XANH NHẠT DO ION HÓA KHÔNG KHÍ TRONG BÓNG TỐI', midX, by + bh - 14);
+                } else {
+                    // Nguồn alpha + bia 9Be -> giải phóng neutron n⁰
+                    const srcX = bx + bw * 0.22;
+                    const tgtX = bx + bw * 0.56;
+                    const outX = bx + bw * 0.86;
+
+                    // Khối nguồn Ac
+                    acChemCtx.fillStyle = 'rgba(168, 85, 247, 0.25)';
+                    acChemCtx.strokeStyle = '#c084fc';
+                    acChemCtx.lineWidth = 2;
+                    acChemCtx.beginPath();
+                    acChemCtx.roundRect(srcX - 28, midY - 22, 56, 44, 10);
+                    acChemCtx.fill();
+                    acChemCtx.stroke();
+                    acChemCtx.fillStyle = '#ffffff';
+                    acChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    acChemCtx.textAlign = 'center';
+                    acChemCtx.textBaseline = 'middle';
+                    acChemCtx.fillText('Ac/α', srcX, midY);
+
+                    // Bia 9Be
+                    acChemCtx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+                    acChemCtx.strokeStyle = '#38bdf8';
+                    acChemCtx.beginPath();
+                    acChemCtx.roundRect(tgtX - 28, midY - 22, 56, 44, 10);
+                    acChemCtx.fill();
+                    acChemCtx.stroke();
+                    acChemCtx.fillStyle = '#7dd3fc';
+                    acChemCtx.fillText('⁹Be', tgtX, midY);
+
+                    // Các neutron n⁰ bay ra từ bia
+                    const prog = (timestamp * 0.0012) % 1;
+                    for (let k = -1; k <= 1; k++) {
+                        const nx = tgtX + 32 + prog * (outX - tgtX - 36);
+                        const ny = midY + k * 22 + prog * k * 14;
+                        acChemCtx.beginPath();
+                        acChemCtx.arc(nx, ny, 5, 0, Math.PI * 2);
+                        acChemCtx.fillStyle = '#22d3ee';
+                        acChemCtx.fill();
+                    }
+
+                    acChemCtx.fillStyle = '#22d3ee';
+                    acChemCtx.font = 'bold 11px "JetBrains Mono", monospace';
+                    acChemCtx.fillText('PHẢN ỨNG (α, n): ⁹Be + α → ¹²C + n⁰ (NEUTRON THỨ CẤP)', midX, by + bh - 14);
+                }
+
+                acChemCtx.fillStyle = '#94a3b8';
+                acChemCtx.font = '11px "Inter", sans-serif';
+                acChemCtx.textAlign = 'center';
+                acChemCtx.fillText('Mô phỏng trực quan 2D hóa tính Ac³⁺ & hiệu ứng bức xạ', width / 2, height - 10);
+            }
+
+            requestAnimationFrame(drawAcChemSimulation);
+        }
+
+        // Xử lý thay đổi kích thước cửa sổ cho mọi Canvas
+        window.addEventListener('resize', () => {
+            resizeAtomCanvas();
+            resizeAcDecayCanvas();
+            resizeAcChemCanvas();
+        });
+
+        // Khởi chạy toàn bộ trang web & mô phỏng sau khi tải trang
+        window.onload = function () {
+            renderAcShellGrid();
+            syncAcNucleusUI('ac227');
+            setAcChemTab('plus3');
+
+            resizeAtomCanvas();
+            resizeAcDecayCanvas();
+            resizeAcChemCanvas();
+
+            updateAcDecaySim();
+
+            requestAnimationFrame(drawAtom);
+            requestAnimationFrame(drawAcChemSimulation);
+        };
+    </script>
+</body>
+</html>
